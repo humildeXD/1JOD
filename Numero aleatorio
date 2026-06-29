@@ -1,0 +1,35 @@
+using System;
+
+public class Program
+{
+    public static void Main()
+    {
+        int n1 = Random.Shared.Next(1, 100);
+        int tentar;
+        int erros = 0;
+        Console.WriteLine("Adivinhe o numero de 1 a 100!");
+        Console.WriteLine("ao errar, poderá ganhar dicas!");
+        tentar = Convert.ToInt16(Console.ReadLine());
+        while (n1 != tentar)
+        {
+            erros++;
+            if (tentar > n1)
+            {
+                Console.WriteLine("ele é menor");
+                Console.WriteLine("tente novamente");
+            }
+            if (tentar < n1)
+            {
+                Console.WriteLine("ele é maior");
+                Console.WriteLine("tente novamente");
+            }
+
+            tentar = Convert.ToInt16(Console.ReadLine());
+        }
+        if (tentar == n1)
+        {
+            Console.WriteLine(erros + " Tentativas");
+            Console.WriteLine("voce acertou!");
+        }
+    }
+}
